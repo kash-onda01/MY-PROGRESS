@@ -1,0 +1,264 @@
+/* MY PROGRESS – style médiéval. Tout est sous body.medieval : activé dans Paramètres > Préférences > Style.
+   Bois sombre, parchemin, rubans, sceaux et clous. N'affecte ni les données ni les autres styles. */
+
+body.medieval {
+  --bg: #2a1b10; --bg2: #33220f; --card: #f3e4c0; --card2: #ead7ab;
+  --line: rgba(255, 226, 170, .16); --line2: rgba(255, 226, 170, .3);
+  --text: #f6e8c6; --muted: #d6c19a; --faint: #ac9672; --danger: #ff8f84; --ok: #a6e37f; --warn: #f5c453;
+  --shadow: 0 10px 0 -4px rgba(20, 10, 3, .55), 0 18px 28px rgba(0, 0, 0, .45);
+  --page-raw: var(--page);
+  --page-d: color-mix(in srgb, var(--page) 52%, #2a1708);
+  --rib: color-mix(in srgb, var(--page) 60%, #3a1208);
+  --wood1: #3b2616; --wood2: #52341d; --wood3: #744a26; --gold: #e2ad3d; --gold2: #b57a14; --ink: #3a2412; --crimson: #a82a24;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  color-scheme: dark;
+  background:
+    radial-gradient(900px 500px at 70% -10%, rgba(255, 180, 90, .14), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0 3px, transparent 3px 130px),
+    repeating-linear-gradient(90deg, #3a2515 0 130px, #33210f 130px 260px), #2a1b10;
+}
+body.medieval #bgdecor, body.medieval #hero, body.medieval #peeker, body.medieval #sidepal, body.medieval .tb-props, body.medieval .stk, body.medieval .scene { display: none !important; }
+
+/* Contexte « parchemin » : texte d'encre, accents assombris pour rester lisibles sur le papier. */
+body.medieval .card, body.medieval .modal, body.medieval .parch {
+  --text: #3a2412; --muted: #6a5236; --faint: #8a7254; --line: rgba(90, 58, 28, .2); --line2: rgba(90, 58, 28, .38);
+  --card: #f3e4c0; --card2: #ead7ab; --danger: #a82a24; --ok: #2f7d4f; --warn: #946611;
+  --page: var(--page-d); --page-soft: color-mix(in srgb, var(--page-d) 15%, transparent);
+  --c-agenda: color-mix(in srgb, var(--c-agenda) 55%, #2a1708); --c-sport: color-mix(in srgb, var(--c-sport) 55%, #2a1708); --c-study: color-mix(in srgb, var(--c-study) 55%, #2a1708);
+  --c-finance: color-mix(in srgb, var(--c-finance) 55%, #2a1708); --c-hygiene: color-mix(in srgb, var(--c-hygiene) 55%, #2a1708); --c-tasks: color-mix(in srgb, var(--c-tasks) 55%, #2a1708);
+  --c-home: color-mix(in srgb, var(--c-home) 55%, #2a1708); --c-stats: color-mix(in srgb, var(--c-stats) 55%, #2a1708); --c-history: color-mix(in srgb, var(--c-history) 55%, #2a1708);
+  --c-settings: color-mix(in srgb, var(--c-settings) 55%, #2a1708); --c-rewards: color-mix(in srgb, var(--c-rewards) 55%, #2a1708);
+  color: var(--text); color-scheme: light;
+}
+
+/* ---- Panneau latéral : planches de bois ---- */
+body.medieval .sidebar { background: linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 6%), repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 2px, transparent 2px 64px), linear-gradient(180deg, #4a2f19, #3a2413); border-right: 5px solid #1f1209; box-shadow: 6px 0 0 #6a4423 inset, 10px 0 24px rgba(0, 0, 0, .5); }
+body.medieval .brand b { font-family: var(--serif); letter-spacing: .1em; text-shadow: 0 2px 0 #1f1209; }
+body.medieval .logo { width: 42px; height: 48px; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%); background: linear-gradient(135deg, #e2ad3d, #8a5a12); color: #3a1208; font-family: var(--serif); font-weight: 800; box-shadow: none; position: relative; padding-bottom: 6px; }
+body.medieval .logo::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%); background: linear-gradient(160deg, #c93c32, #7c1a1b); z-index: -1; }
+body.medieval .logo { color: #ffe9a0; z-index: 0; }
+body.medieval .navlabel { font-family: var(--serif); color: #cba66a; letter-spacing: .16em; }
+body.medieval .nav-item { color: #f1dfb8; font-family: var(--serif); font-weight: 700; border: 2px solid #1f1209; border-radius: 8px; background: linear-gradient(180deg, #7a4d27, #5b3719); box-shadow: inset 0 1px 0 rgba(255, 220, 160, .35), 0 3px 0 #1f1209; margin-bottom: 4px; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+body.medieval .nav-item:hover { background: linear-gradient(180deg, #8a5a2d, #66401e); color: #fff3d6; transform: translateY(-1px); }
+body.medieval .nav-item .nav-ico { color: color-mix(in srgb, var(--nc) 70%, #fff); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .5)); }
+body.medieval .nav-item.active { color: #3a2412; text-shadow: none; background: linear-gradient(180deg, #fbf0d0, #ecd9a6); border-color: #1f1209; box-shadow: inset 4px 0 0 var(--nc), 0 3px 0 #1f1209, 0 0 14px rgba(255, 200, 100, .35); }
+body.medieval .nav-item.active .nav-ico { color: color-mix(in srgb, var(--nc) 60%, #2a1708); filter: none; }
+body.medieval #navBottom { border-top: 2px dashed rgba(255, 220, 160, .25); }
+body.medieval .side-foot { color: #b99c6c; }
+
+/* ---- Haut de page : étiquette de date, titre sur ruban ---- */
+body.medieval .topbar { position: relative; padding-right: 150px; min-height: 124px; }
+body.medieval .eyebrow { display: inline-block; font-family: var(--serif); text-transform: none; letter-spacing: .02em; font-size: 13px; color: var(--ink); background: linear-gradient(#fbf0d0, #ecd9a6); border: 2px solid #1f1209; border-radius: 4px 12px 4px 12px; padding: 2px 12px; box-shadow: 0 2px 0 #1f1209; transform: rotate(-1.5deg); }
+body.medieval .topbar h1 { display: inline-block; margin: 14px 0 0 -6px; padding: 8px 46px 9px 34px; font-family: var(--serif); text-transform: uppercase; letter-spacing: .07em; font-size: 26px; color: #fff3d6; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); background: linear-gradient(180deg, color-mix(in srgb, var(--rib) 82%, #fff), var(--rib) 55%, color-mix(in srgb, var(--rib) 70%, #000)); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%); filter: drop-shadow(0 3px 0 #1f1209); }
+body.medieval .topbar p { color: #dcc7a0; margin-top: 12px; font-style: italic; }
+body.medieval footer { color: #a88f66; }
+body.medieval #mhero { position: absolute; right: 0; top: -6px; z-index: 2; }
+.hero-btn .mart { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .35)); }
+body.medieval .hero-bubble { background: linear-gradient(#fbf0d0, #ecd9a6); color: #3a2412; border: 2.5px solid #1f1209; border-radius: 6px 16px 6px 16px; font-family: var(--serif); font-style: italic; }
+body.medieval .hero-bubble::after { border-left-color: #1f1209; } body.medieval .hero-bubble::before { border-left-color: #f3e4c0; }
+.mscene { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; margin-top: 40px; padding: 0 6px; border-bottom: 8px solid #1f1209; position: relative; }
+.mscene::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 4px; background: #744a26; }
+.mscene .art { margin-bottom: -4px; }
+.mart { display: block; flex: none; overflow: visible; }
+
+/* ---- Cartes : parchemin dans un cadre de bois ---- */
+body.medieval .card {
+  position: relative; border: 4px solid #4a2e17; border-radius: 12px 18px 12px 20px / 18px 12px 20px 12px; padding: 20px 20px 18px;
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 25% 0%, #fcf2d3 0%, #f2dfae 62%, #e7cd97 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 248, 226, .75), inset 0 0 46px rgba(139, 94, 40, .3), 0 6px 0 #2a180a, 0 14px 22px rgba(0, 0, 0, .45);
+}
+body.medieval .card::before, body.medieval .card::after { content: ""; position: absolute; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1d493, #8a5a22 70%); box-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+body.medieval .card::before { left: 8px; } body.medieval .card::after { right: 8px; }
+body.medieval .card.accent { border-top: 4px solid #4a2e17; box-shadow: inset 0 5px 0 var(--page), inset 0 0 0 2px rgba(255, 248, 226, .75), inset 0 0 46px rgba(139, 94, 40, .3), 0 6px 0 #2a180a, 0 14px 22px rgba(0, 0, 0, .45); }
+body.medieval .card > h2, body.medieval .card-head h2 { display: inline-flex; align-self: flex-start; font-family: var(--serif); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; color: #fff3d6; padding: 5px 24px 6px 14px; margin-left: -26px; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); background: linear-gradient(180deg, color-mix(in srgb, var(--rib) 82%, #fff), var(--rib) 60%, color-mix(in srgb, var(--rib) 72%, #000)); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); filter: drop-shadow(0 2px 0 rgba(30, 12, 3, .7)); }
+body.medieval .card > h2 { margin-bottom: 4px; }
+body.medieval .card-head p { margin-top: 6px; }
+body.medieval h3 { font-family: var(--serif); }
+body.medieval .kpi .value, body.medieval .big { font-family: var(--serif); color: var(--ink); }
+body.medieval a { color: color-mix(in srgb, var(--page-d) 90%, #000); }
+body.medieval .topbar a, body.medieval footer a { color: #f2c14e; }
+
+/* ---- Boutons ---- */
+body.medieval .primary, body.medieval .secondary, body.medieval .danger, body.medieval .ghost { font-family: var(--serif); letter-spacing: .02em; border-radius: 8px; border-width: 2px; }
+body.medieval .primary { background: linear-gradient(180deg, #e0574a, #a82a24 60%, #8a201b); color: #fff3d6; border-color: #3f0f0c; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 0 #3f0f0c; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); font-weight: 800; }
+body.medieval .primary:hover { filter: brightness(1.1); }
+body.medieval .secondary { background: linear-gradient(180deg, #8a5a2d, #66401e); color: #fff1d0; border-color: #2a180a; box-shadow: inset 0 1px 0 rgba(255, 220, 160, .35), 0 3px 0 #2a180a; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+body.medieval .secondary:hover { background: linear-gradient(180deg, #9a6733, #73491f); }
+body.medieval .danger { background: linear-gradient(#f6d3c8, #ebb4a5); color: #7c1a1b; border-color: #7c1a1b; box-shadow: 0 3px 0 rgba(90, 20, 20, .5); }
+body.medieval .ghost { color: var(--muted); border-color: transparent; } body.medieval .ghost:hover { color: var(--text); background: rgba(90, 58, 28, .12); }
+body.medieval .primary:active, body.medieval .secondary:active, body.medieval .danger:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+body.medieval .icon-btn { color: var(--muted); } body.medieval .icon-btn:hover { background: rgba(90, 58, 28, .14); color: var(--text); }
+body.medieval .topbar .icon-btn, body.medieval .sidebar .icon-btn { color: #e8d4aa; }
+
+/* ---- Formulaires ---- */
+body.medieval input, body.medieval select, body.medieval textarea { background: #fbf3dc; color: var(--ink); border: 2px solid #9a7a48; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(120, 80, 30, .2); }
+body.medieval input::placeholder, body.medieval textarea::placeholder { color: #9a8560; }
+body.medieval input:focus, body.medieval select:focus, body.medieval textarea:focus { border-color: var(--gold2); box-shadow: inset 0 2px 4px rgba(120, 80, 30, .2), 0 0 0 3px rgba(226, 173, 61, .4); }
+body.medieval select option { background: #fbf3dc; color: var(--ink); }
+body.medieval .field label { font-family: var(--serif); color: var(--muted); }
+body.medieval .note { background: rgba(120, 80, 30, .1); border: 1px dashed rgba(90, 58, 28, .35); }
+body.medieval .form-error { background: #f6d3c8; color: #7c1a1b; border-color: #a82a24; }
+
+/* ---- Éléments communs ---- */
+body.medieval .item { background: rgba(255, 249, 230, .55); border: 2px solid rgba(90, 58, 28, .28); border-radius: 8px 12px 8px 12px; }
+body.medieval .pill, body.medieval .status { background: rgba(90, 58, 28, .14); color: var(--muted); border: 1px solid rgba(90, 58, 28, .3); border-radius: 6px; }
+body.medieval .pill.page { background: var(--page-soft); color: var(--page); }
+body.medieval .st-done, body.medieval .st-Terminée { background: rgba(47, 125, 79, .16); color: #226a40; }
+body.medieval .st-Reportée { background: rgba(148, 102, 17, .16); color: #7a520a; }
+body.medieval .st-late, body.medieval .st-Confirmer { background: rgba(168, 42, 36, .14); color: #8a1f1b; }
+body.medieval .st-now { background: rgba(63, 118, 187, .16); color: #2a5a9a; }
+body.medieval .empty { border: 2px dashed rgba(90, 58, 28, .4); border-radius: 12px; background: rgba(255, 249, 230, .35); }
+body.medieval .progress, body.medieval .xpbar, body.medieval .env-bar { background: linear-gradient(180deg, #3a2412, #50331c); border: 2px solid #2a180a; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6); border-radius: 99px; }
+body.medieval .progress > span, body.medieval .xpbar > i, body.medieval .env-bar > i { background: linear-gradient(180deg, color-mix(in srgb, var(--page-raw) 70%, #fff), var(--page-raw) 55%, color-mix(in srgb, var(--page-raw) 75%, #000)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+body.medieval .tabs { background: linear-gradient(180deg, #52341d, #3b2616); border: 2px solid #1f1209; border-radius: 10px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5); }
+body.medieval .tab { color: #e6d2a6; font-family: var(--serif); border-radius: 6px; }
+body.medieval .tab.active { background: linear-gradient(#fbf0d0, #ecd9a6); color: var(--ink); box-shadow: 0 2px 0 #1f1209; }
+body.medieval .chip { background: rgba(255, 249, 230, .55); border: 2px solid rgba(90, 58, 28, .4); color: var(--muted); border-radius: 8px; font-family: var(--serif); }
+body.medieval .chip:hover { color: var(--text); background: rgba(255, 249, 230, .9); }
+body.medieval .chip.active { background: linear-gradient(180deg, #f6d878, #e2ad3d); color: #3a2412; border-color: #8a5a12; }
+body.medieval th { font-family: var(--serif); }
+body.medieval .chart .grid { stroke: rgba(90, 58, 28, .14); } body.medieval .chart .axis { stroke: rgba(90, 58, 28, .4); }
+body.medieval .donut-v { fill: var(--ink); }
+body.medieval .sep { background: repeating-linear-gradient(90deg, rgba(90, 58, 28, .4) 0 6px, transparent 6px 12px); height: 2px; }
+body.medieval .tip { background: #2a180a; color: #f6e8c6; border-color: #744a26; }
+body.medieval .toast { background: linear-gradient(#5b3719, #3b2616); color: #fff1d0; border: 2px solid #1f1209; font-family: var(--serif); box-shadow: 0 4px 0 #1f1209; }
+body.medieval .banner { background: #f6d3c8; color: #7c1a1b; border-color: #a82a24; }
+
+/* ---- Fenêtres : page de parchemin, ruban de titre, bouton de fermeture rond ---- */
+body.medieval .overlay { background: rgba(20, 10, 4, .8); }
+body.medieval .modal { position: relative; border: 5px solid #4a2e17; border-radius: 14px 20px 14px 22px / 20px 14px 22px 14px; overflow: visible; max-height: calc(100vh - 56px); display: flex; flex-direction: column;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 25% 0%, #fcf2d3 0%, #f2dfae 62%, #e7cd97 100%);
+  box-shadow: inset 0 0 0 3px #e2ad3d, inset 0 0 0 5px rgba(90, 58, 28, .55), inset 0 0 50px rgba(139, 94, 40, .3), 0 10px 0 #2a180a, 0 30px 60px rgba(0, 0, 0, .65); }
+body.medieval .modal-head { position: relative; justify-content: center; background: transparent; border: 0; padding: 0; margin: -22px 0 0; flex: none; z-index: 3; }
+body.medieval .modal-head h2 { display: inline-block; max-width: calc(100% - 90px); padding: 8px 40px 9px; font-family: var(--serif); text-transform: uppercase; letter-spacing: .07em; font-size: 17px; text-align: center; color: #fff3d6; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); background: linear-gradient(180deg, color-mix(in srgb, var(--rib) 82%, #fff), var(--rib) 55%, color-mix(in srgb, var(--rib) 70%, #000)); clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%); filter: drop-shadow(0 3px 0 #1f1209); }
+body.medieval .modal-head .icon-btn { position: absolute; right: -14px; top: -4px; width: 38px; height: 38px; border-radius: 50%; color: #fff3d6; background: radial-gradient(circle at 35% 30%, #f07a4a, #c2371f 70%); border: 3px solid #4a2e17; box-shadow: 0 3px 0 #2a180a; }
+body.medieval .modal-head .icon-btn:hover { filter: brightness(1.15); background: radial-gradient(circle at 35% 30%, #f07a4a, #c2371f 70%); }
+body.medieval .modal-body { padding: 22px 22px 20px; overflow: auto; flex: 1 1 auto; }
+
+/* ---- Mobile ---- */
+@media (max-width: 860px) {
+  body.medieval .topbar { padding-right: 92px; min-height: 100px; }
+  body.medieval .topbar h1 { font-size: 20px; padding: 7px 38px 8px 28px; }
+  body.medieval #mhero .art { width: 80px; height: 80px; }
+  body.medieval .mscene .art { width: 56px; height: 56px; } body.medieval .mscene .art:nth-child(n+5) { display: none; }
+  body.medieval .sidebar { background: linear-gradient(180deg, #5b3719, #3a2413); border-top: 4px solid #1f1209; box-shadow: 0 -6px 14px rgba(0, 0, 0, .5); }
+  body.medieval .nav-item { margin: 0; font-size: 11px; border-radius: 6px; }
+  body.medieval .nav-item.active { box-shadow: inset 0 -4px 0 var(--nc), 0 3px 0 #1f1209; }
+  body.medieval .card { padding: 20px 14px 16px; }
+  body.medieval .card > h2, body.medieval .card-head h2 { margin-left: -20px; }
+  body.medieval .modal-head .icon-btn { right: -10px; }
+}
+@media (min-width: 1180px) { body.medieval .topbar { padding-right: 370px; } body.medieval .hero-bubble { display: block; } }
+@media (prefers-reduced-motion: reduce) { body.medieval .nav-item:hover { transform: none; } }
+
+/* ---- Surfaces posées hors d'une carte : même parchemin d'encre ---- */
+body.medieval .item, body.medieval .quest, body.medieval .medal, body.medieval .hentry, body.medieval details.hentry, body.medieval .occ-card, body.medieval .pill:not(.page) {
+  --text: #3a2412; --muted: #6a5236; --faint: #8a7254; --line: rgba(90, 58, 28, .2); --line2: rgba(90, 58, 28, .38); --danger: #a82a24; --ok: #2f7d4f; --warn: #946611;
+  --page: var(--page-d); --page-soft: color-mix(in srgb, var(--page-d) 15%, transparent); color: var(--text);
+}
+body.medieval .item, body.medieval .hentry { background: linear-gradient(180deg, #f7ebc9, #eedcae); border: 2px solid rgba(90, 58, 28, .35); box-shadow: 0 2px 0 rgba(42, 24, 10, .5); }
+body.medieval .card .item { background: rgba(255, 249, 230, .6); box-shadow: none; }
+body.medieval .quest { background: rgba(255, 249, 230, .55); border: 2px solid rgba(90, 58, 28, .3); border-radius: 10px; }
+body.medieval .quest.done { background: rgba(47, 125, 79, .12); border-color: rgba(47, 125, 79, .6); }
+body.medieval .check { border-color: #7a5a30; background: #fbf3dc; }
+body.medieval .check.on, body.medieval .check.done { background: var(--page); border-color: var(--page); color: #fff3d6; }
+
+/* ---- Agenda, sport et autres blocs aux couleurs sombres d'origine ---- */
+body.medieval .occ, body.medieval .mitem { background: color-mix(in srgb, var(--oc, var(--page)) 26%, #fbf0d0); color: #3a2412; }
+body.medieval .occ { border-radius: 6px; }
+body.medieval .thumb, body.medieval .frames figure { background: #e9d6a6; }
+body.medieval .restbar { background: linear-gradient(#5b3719, #3b2616); border: 2px solid #1f1209; color: #fff1d0; box-shadow: 0 4px 0 #1f1209; }
+body.medieval .focus-pill { background: linear-gradient(#5b3719, #3b2616); color: #fff1d0; border: 2px solid #e2ad3d; font-family: var(--serif); box-shadow: 0 3px 0 #1f1209; }
+body.medieval .tg-colhead.is-today b { color: #fff3d6; }
+body.medieval .dcell.d-done, body.medieval .step.cur { color: #fff3d6; }
+
+/* ---- Niveau, médailles, autocollants : hexagones dorés et écussons ---- */
+body.medieval .lvl-badge { border-radius: 0; clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%); transform: none; color: #3a1208; font-family: var(--serif); background: linear-gradient(160deg, #ffe9a0, #e2ad3d 55%, #a8700f); box-shadow: none; filter: drop-shadow(0 2px 0 #3a1208); }
+body.medieval .medal-art { width: 74px; height: 74px; margin: 0 auto; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #fbf0d0, #d8bd80); }
+body.medieval .medal.got .medal-art { background: linear-gradient(160deg, #ffe9a0, #e2ad3d 60%, #b57a14); }
+body.medieval .medal.locked .medal-art { filter: grayscale(.8) brightness(.8); background: linear-gradient(160deg, #cdbd9c, #a89873); }
+body.medieval .medal { border: 2px solid rgba(90, 58, 28, .3); border-radius: 8px 12px 8px 12px; background: rgba(255, 249, 230, .5); }
+body.medieval .medal.got { background: rgba(226, 173, 61, .2); border-color: #b57a14; }
+body.medieval .sticker-slot { border: 2px dashed rgba(90, 58, 28, .4); border-radius: 8px; color: var(--faint); }
+body.medieval .sticker-slot.got { border: 2px solid #8a5a22; background: rgba(255, 249, 230, .7); }
+body.medieval .env-bar { height: 16px; } body.medieval .env-bar i { background: linear-gradient(180deg, #7fd36a, #2fb26a 55%, #1f8a4f); }
+body.medieval .env.warn .env-bar i { background: linear-gradient(180deg, #ffd470, #f0a020 55%, #b57a14); } body.medieval .env.neg .env-bar i { background: linear-gradient(180deg, #f07a6e, #e5484d 55%, #a82a24); }
+body.medieval .jar { border-color: #4a2e17; background: rgba(255, 249, 230, .55); }
+body.medieval .jar-pct { color: var(--ink); text-shadow: 0 1px 0 #fff8e2; }
+body.medieval .mc-bar.m0 { fill: rgba(90, 58, 28, .2); }
+
+/* ---- Célébrations : plaques de bois et d'or ---- */
+body.medieval .fx-card { background: linear-gradient(180deg, #5b3719, #3b2616); color: #fff1d0; border: 4px solid #e2ad3d; border-radius: 12px; box-shadow: 0 0 0 4px #1f1209, 0 20px 50px rgba(0, 0, 0, .6); font-family: var(--serif); }
+body.medieval .fx-xp { background: linear-gradient(180deg, #f6d878, #e2ad3d); color: #3a1208; border: 3px solid #3a1208; font-family: var(--serif); }
+body.medieval .fx-record { background: linear-gradient(180deg, #5b3719, #3b2616); color: #fff1d0; border: 3px solid #e2ad3d; border-radius: 10px; font-family: var(--serif); }
+body.medieval .fx-lvl-badge { border-radius: 0; clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%); color: #3a1208; font-family: var(--serif); background: linear-gradient(160deg, #ffe9a0, #e2ad3d 55%, #a8700f); }
+
+/* ---- Détails dans les cartes ---- */
+body.medieval .card .eyebrow, body.medieval .modal .eyebrow { display: block; background: none; border: 0; box-shadow: none; transform: none; padding: 0; margin: 0 0 4px; border-radius: 0; font-family: var(--serif); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--page); }
+body.medieval .hm { background: rgba(90, 58, 28, .13); } body.medieval .hm.l-1 { background: transparent; border-color: rgba(90, 58, 28, .22); }
+body.medieval .hm.l4 { box-shadow: none; outline: 2px solid rgba(58, 18, 8, .35); outline-offset: -2px; }
+body.medieval .rings circle:not(.ring-arc) { stroke-opacity: .3; }
+body.medieval .hint-up { background: rgba(226, 173, 61, .22); border-color: #b57a14; }
+body.medieval .pr-row, body.medieval .cmp-row { background: rgba(255, 249, 230, .55); border-color: rgba(90, 58, 28, .3); }
+body.medieval .wrap-slide .eyebrow { color: var(--page); }
+
+/* ---- Livre à onglets (Récompenses) ---- */
+body.medieval .book { position: relative; display: flex; align-items: flex-start; gap: 0; padding: 14px 0 14px 14px; border-radius: 16px; background: linear-gradient(135deg, #7c1a1b, #4f0f10); border: 4px solid #2a0a0a; box-shadow: inset 0 0 0 3px #e2ad3d, inset 0 0 30px rgba(0, 0, 0, .5), 0 8px 0 #1f1209, 0 18px 30px rgba(0, 0, 0, .5); }
+body.medieval .book-body { position: relative; flex: 1; min-width: 0; overflow: hidden; overflow: clip; padding: 24px 22px 14px; border-radius: 6px 12px 12px 6px; border: 3px solid #4a2e17;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(90deg, #e9d29c 0, #f7ebc6 6%, #f4e4b9 94%, #dcc388 100%);
+  box-shadow: inset 12px 0 18px -10px rgba(90, 58, 28, .55), inset 0 0 40px rgba(139, 94, 40, .25); --text: #3a2412; --muted: #6a5236; --faint: #8a7254; --line: rgba(90, 58, 28, .2); --line2: rgba(90, 58, 28, .38); color: var(--text); color-scheme: light; }
+body.medieval .book-page.flip { animation: bookFlip .45s ease both; transform-origin: left center; }
+@keyframes bookFlip { from { opacity: 0; transform: perspective(900px) rotateY(-14deg); } to { opacity: 1; transform: none; } }
+body.medieval .book .card { background: transparent; border: 0; box-shadow: none; padding: 20px 4px 4px; animation: none; }
+body.medieval .book .card::before, body.medieval .book .card::after { display: none; }
+body.medieval .book .card > h2, body.medieval .book .card-head h2 { margin-left: -6px; }
+body.medieval .book .card.accent { box-shadow: none; }
+body.medieval .book-tabs { order: 2; flex: none; margin: 30px 0 0 -3px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+body.medieval .book-tab { display: flex; align-items: center; gap: 6px; width: 116px; padding: 10px 10px 10px 14px; border: 3px solid #2a180a; border-left: 0; border-radius: 0 12px 12px 0; background: linear-gradient(180deg, #8a5a2d, #66401e); color: #f6e8c6; font-family: var(--serif); font-size: 13px; text-align: left; box-shadow: 0 3px 0 #1f1209; transform: translateX(0); transition: transform .15s; cursor: pointer; }
+body.medieval .book-tab:hover { transform: translateX(-3px); }
+body.medieval .book-tab.on { background: linear-gradient(180deg, #fbf0d0, #ecd9a6); color: #3a2412; transform: translateX(-6px); width: 122px; }
+body.medieval .book-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 2px dashed rgba(90, 58, 28, .35); }
+body.medieval .book-count { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) {
+  body.medieval .book { flex-direction: column; padding: 10px 10px 10px; }
+  body.medieval .book-tabs { order: -1; align-self: stretch; margin: 0 6px -3px; flex-direction: row; gap: 4px; }
+  body.medieval .book-body { width: 100%; }
+  body.medieval .book-tab { width: auto; flex: 1; justify-content: center; padding: 6px 4px; border: 2px solid #2a180a; border-bottom: 0; border-radius: 10px 10px 0 0; font-size: 11px; box-shadow: none; transform: none !important; width: auto !important; }
+  body.medieval .book-tab span { display: none; }
+  body.medieval .book-body { padding: 18px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { body.medieval .book-page.flip { animation: none; } body.medieval .book-tab { transition: none; } }
+
+/* barre d'XP lisible sur le bois sombre */
+body.medieval .xpbar.xp-big { width: 100%; min-width: 180px; align-self: stretch; }
+body.medieval .xpbar.xp-big > span { color: #fff4d6; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+
+/* ---- Accueil : « Ma journée » repliable ---- */
+body.medieval .mday-more { margin-top: 10px; border-top: 2px dashed rgba(90, 58, 28, .35); padding-top: 8px; }
+body.medieval .mday-more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--muted); padding: 6px 2px; user-select: none; }
+body.medieval .mday-more > summary::-webkit-details-marker { display: none; }
+body.medieval .mday-more > summary::before { content: "▸"; display: inline-block; color: #a2331f; transition: transform .15s; }
+body.medieval .mday-more[open] > summary::before { transform: rotate(90deg); }
+body.medieval .mday-more > summary:focus-visible { outline: 3px solid #e2ad3d; outline-offset: 2px; border-radius: 6px; }
+body.medieval .mday-box { padding-top: 6px; }
+@media (prefers-reduced-motion: reduce) { body.medieval .mday-more > summary::before { transition: none; } }
+
+@media (max-width: 520px) {
+  body.medieval .book-nav .mini { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+  body.medieval .book-count { display: none; }
+}
+
+/* v1.6.0 */
+body.medieval .wk-cell { background: rgba(255, 244, 214, .5); border-color: rgba(90, 58, 28, .35); }
+body.medieval .wk-cell.wk-done { background: rgba(79, 140, 60, .3); color: #3b2a12; }
+body.medieval .wk-cell.wk-rest { background: transparent; }
+body.medieval .cue, body.medieval .why-box { background: rgba(255, 244, 214, .55); border-color: rgba(90, 58, 28, .35); }
+body.medieval .thumb.ph { background: #e9d6a6; color: #7a5a2a; border-color: rgba(90, 58, 28, .4); }
+
+body.medieval .seg button { background: #fbf0d0; border: 2px solid #4a2e17; color: #3a2412; font-family: var(--serif); }
+body.medieval .seg button.on { background: #e2ad3d; color: #2a1608; }
+body.medieval .cal-panel { background: #f1e2b3; border: 2px solid #4a2e17; color: #3a2412; }
+body.medieval .bilan-row { border: 2px solid #4a2e17; background: #fbf0d0; color: #3a2412; }

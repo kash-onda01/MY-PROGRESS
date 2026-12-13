@@ -1,0 +1,179 @@
+/* MY PROGRESS – thème cartoon / goofy. Tout est sous body.cartoon : désactivable dans Paramètres.
+   Ne change aucune fonction : uniquement l'apparence, les couleurs d'ambiance par module et les décors. */
+
+/* ---- Dessins (utilisés seulement quand le style cartoon est actif) ---- */
+.art { display: block; flex: none; overflow: visible; }
+.ar-o { stroke: #120c22; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.ar-f1 { fill: var(--page); } .ar-f2 { fill: color-mix(in srgb, var(--page) 45%, #fff); } .ar-fw { fill: #fff; } .ar-fk { fill: #120c22; } .ar-nf { fill: none; }
+.ar-lo { fill: none; stroke: #120c22; stroke-linecap: round; } .ar-l1 { fill: none; stroke: var(--page); stroke-linecap: round; }
+.ar-eye { transform-box: fill-box; transform-origin: center; animation: arBlink 5.5s infinite; }
+.ar-bob { animation: arBob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes arBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+@keyframes arBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes arPop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes arStripes { to { background-position: 28px 0; } }
+@keyframes arWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes arToast { 0% { transform: translate(-50%, 24px) scale(.85); } 60% { transform: translate(-50%, -8px) scale(1.04); } 100% { transform: translate(-50%, 0) scale(1); } }
+
+/* ---- Décor de fond, héros et scène ---- */
+#bgdecor { display: none; }
+body.cartoon #bgdecor { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .17; }
+body.cartoon #bgdecor svg { width: 100%; height: 100%; display: block; }
+body.cartoon .layout { position: relative; z-index: 1; }
+body.cartoon .topbar { position: relative; padding-right: 150px; min-height: 120px; }
+#hero { display: none; }
+body.cartoon #hero { display: block; position: absolute; right: 0; top: -6px; z-index: 2; }
+.hero-btn { display: flex; align-items: flex-end; gap: 4px; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.hero-btn:hover .art { animation-duration: 1s; }
+.hero-bubble { display: none; position: relative; max-width: 230px; margin-bottom: 44px; background: #fff; color: #1b1334; border: 2.5px solid #120c22; border-radius: 18px; padding: 8px 12px; font: 700 13px/1.3 var(--hand); text-align: left; box-shadow: 3px 3px 0 #120c22; }
+.hero-bubble::after { content: ""; position: absolute; right: -11px; bottom: 12px; border: 6px solid transparent; border-left: 10px solid #120c22; }
+.hero-bubble::before { content: ""; position: absolute; right: -6px; bottom: 13px; z-index: 1; border: 5px solid transparent; border-left: 8px solid #fff; }
+.scene { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; margin-top: 40px; padding: 0 6px; border-bottom: 4px dashed color-mix(in srgb, var(--page) 40%, transparent); pointer-events: none; user-select: none; }
+.scene .art { margin-bottom: -4px; }
+.empty .ar-empty { margin: 0 auto 6px; }
+@media (min-width: 1180px) { .hero-bubble { display: block; } body.cartoon .topbar { padding-right: 370px; } }
+@media (max-width: 860px) {
+  body.cartoon .topbar { padding-right: 92px; min-height: 96px; }
+  #hero .art { width: 80px; height: 80px; }
+  .scene .art { width: 58px; height: 58px; }
+  .scene .art:nth-child(n+5) { display: none; }
+}
+
+/* ---- Ambiance générale ---- */
+body.cartoon {
+  --ink: #120c22; --pg-deep: color-mix(in srgb, var(--page) 34%, #05030c); --pg-mid: color-mix(in srgb, var(--page) 62%, #1a1530);
+  --hand: "Segoe Print", "Ink Free", "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", system-ui, sans-serif;
+  background: radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--page) 26%, transparent), transparent 62%), radial-gradient(760px 520px at -6% 108%, color-mix(in srgb, var(--page) 18%, transparent), transparent 60%), var(--bg);
+  background-attachment: fixed;
+}
+body.cartoon h1, body.cartoon h2, body.cartoon h3, body.cartoon .big, body.cartoon .kpi .value, body.cartoon .nav-label, body.cartoon .brand b { font-family: var(--hand); letter-spacing: 0; }
+body.cartoon h1 { font-size: 34px; color: var(--page); text-shadow: 3px 3px 0 var(--pg-deep); }
+body.cartoon h2 { font-size: 18px; }
+body.cartoon .topbar .eyebrow { display: inline-block; background: var(--page); color: #120c22; padding: 3px 12px; border-radius: 99px; border: 2px solid #120c22; box-shadow: 2px 2px 0 #120c22; transform: rotate(-1.5deg); font-family: var(--hand); letter-spacing: .02em; }
+body.cartoon .topbar p { font-size: 15px; }
+
+/* ---- Barre latérale ---- */
+body.cartoon .sidebar { background: linear-gradient(180deg, color-mix(in srgb, var(--page) 14%, #0e1320), #0a0e17); border-right: 3px solid var(--pg-mid); }
+body.cartoon .logo { border: 2.5px solid #120c22; box-shadow: 3px 3px 0 #120c22; transform: rotate(-6deg); transition: transform .2s; font-family: var(--hand); }
+body.cartoon .brand:hover .logo { transform: rotate(6deg) scale(1.08); }
+body.cartoon .nav-item { border: 2px solid transparent; border-radius: 16px; font-family: var(--hand); transition: transform .14s, background .14s; }
+body.cartoon .nav-item:hover { background: color-mix(in srgb, var(--nc) 14%, transparent); transform: translateX(4px) rotate(-1deg); }
+body.cartoon .nav-item:hover .nav-ico { animation: arWiggle .5s; }
+body.cartoon .nav-item.active { background: color-mix(in srgb, var(--nc) 22%, #151c2c); border-color: var(--nc); box-shadow: 3px 3px 0 color-mix(in srgb, var(--nc) 40%, #000); }
+
+/* ---- Cartes et listes ---- */
+body.cartoon .card { border: 2.5px solid var(--pg-mid); border-radius: 22px; box-shadow: 6px 6px 0 var(--pg-deep); background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--page) 4%, #121927)); }
+body.cartoon .card.accent { border-color: var(--page); box-shadow: 6px 6px 0 color-mix(in srgb, var(--page) 42%, #000); }
+body.cartoon .card.danger-zone { border-color: var(--danger); box-shadow: 6px 6px 0 rgba(239, 107, 123, .3); }
+body.cartoon .item { border: 2px solid var(--line2); border-radius: 16px; }
+body.cartoon .item[style*="--oc"] { border-left: 5px solid var(--oc); }
+body.cartoon .empty { border: 2.5px dashed color-mix(in srgb, var(--page) 55%, #333); border-radius: 20px; background: color-mix(in srgb, var(--page) 7%, transparent); }
+body.cartoon .banner { border-width: 2.5px; border-radius: 16px; }
+body.cartoon table th { color: var(--page); font-family: var(--hand); }
+
+/* ---- Boutons, champs, onglets ---- */
+body.cartoon button.primary, body.cartoon button.secondary, body.cartoon button.danger, body.cartoon button.ghost, body.cartoon .btn { font-family: var(--hand); font-weight: 700; border-width: 2.5px; border-radius: 14px; transition: transform .12s, box-shadow .12s; }
+body.cartoon .primary { color: #0a0e16; border-color: #120c22; box-shadow: 0 4px 0 #120c22; }
+body.cartoon .primary:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 6px 0 #120c22; }
+body.cartoon .primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #120c22; }
+body.cartoon .secondary { border-color: color-mix(in srgb, var(--page) 50%, #2a3045); box-shadow: 0 4px 0 rgba(0, 0, 0, .55); }
+body.cartoon .secondary:hover { transform: translateY(-2px) rotate(1deg); box-shadow: 0 6px 0 rgba(0, 0, 0, .55); }
+body.cartoon .secondary:active, body.cartoon .danger:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .55); }
+body.cartoon .danger { box-shadow: 0 4px 0 rgba(0, 0, 0, .55); }
+body.cartoon .mini { box-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+body.cartoon .ghost { box-shadow: none; border-width: 2px; }
+body.cartoon input:not([type=checkbox]):not([type=radio]):not([type=color]), body.cartoon select, body.cartoon textarea { border: 2px solid color-mix(in srgb, var(--page) 35%, #2a3045); border-radius: 14px; }
+body.cartoon .tabs { border: 2px solid var(--line2); border-radius: 18px; }
+body.cartoon .tab { font-family: var(--hand); border-radius: 14px; }
+body.cartoon .tab.active { border: 2px solid #120c22; box-shadow: 0 3px 0 #120c22; }
+body.cartoon .chip { border-width: 2px; font-family: var(--hand); }
+body.cartoon .pill, body.cartoon .status { border-width: 1.5px; }
+
+/* ---- Cases à cocher, barres de progression ---- */
+body.cartoon .check { border: 2.5px solid var(--page); }
+body.cartoon .check.on { border-color: #120c22; animation: arPop .35s; }
+body.cartoon .progress { height: 12px; border: 2px solid #120c22; background: rgba(255, 255, 255, .08); border-radius: 99px; }
+body.cartoon .progress > span { background: repeating-linear-gradient(45deg, var(--page) 0 10px, color-mix(in srgb, var(--page) 72%, #fff) 10px 20px); background-size: 28px 28px; animation: arStripes 1s linear infinite; }
+body.cartoon .hbar > span, body.cartoon .hb-fill { background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .18) 0 8px, transparent 8px 16px); }
+
+/* ---- Fenêtres et messages ---- */
+body.cartoon .modal { border: 3px solid var(--page); border-radius: 24px; box-shadow: 8px 8px 0 var(--pg-deep), 0 30px 80px rgba(0, 0, 0, .6); }
+body.cartoon .modal-head { border-bottom: 2.5px dashed color-mix(in srgb, var(--page) 45%, transparent); }
+body.cartoon .toast { border: 2.5px solid var(--page); border-radius: 18px; font-family: var(--hand); box-shadow: 4px 4px 0 var(--pg-deep); }
+body.cartoon .toast.show { animation: arToast .4s both; }
+body.cartoon .toast::after { content: ""; position: absolute; bottom: -10px; left: 26px; border: 8px solid transparent; border-top: 10px solid var(--page); border-bottom: 0; }
+
+/* ---- Agenda, sport : petits détails ---- */
+body.cartoon .occ { border: 2px solid #120c22; border-left: 5px solid var(--oc, var(--page)); }
+body.cartoon .dcell { font-family: var(--hand); border-width: 2px; }
+body.cartoon .ex-card, body.cartoon .course, body.cartoon .hentry { border-width: 2px; }
+body.cartoon .tg-colhead.is-today b { border: 2px solid #120c22; }
+body.cartoon .anat-wrap { border: 3px solid #120c22; box-shadow: 4px 4px 0 var(--pg-deep); }
+
+@media (max-width: 860px) {
+  body.cartoon .nav-item:hover { transform: none; }
+  body.cartoon .nav-item.active { box-shadow: none; }
+  body.cartoon .sidebar { border-right: 0; border-top: 3px solid var(--pg-mid); }
+  body.cartoon h1 { font-size: 28px; }
+  body.cartoon .card { box-shadow: 4px 4px 0 var(--pg-deep); }
+}
+@media (prefers-reduced-motion: reduce) { .ar-bob, .ar-eye, body.cartoon .progress > span { animation: none !important; } }
+@media print { #bgdecor, #hero, .scene { display: none !important; } }
+
+/* =====================  Partie 2 : relief, bandeau illustré, autocollants, curieux du bord  ===================== */
+.ar-sh { fill: url(#ag-shade); stroke: none; pointer-events: none; }
+.ar-fp { fill: #ff9fb7; } .ar-fy { fill: #ffd84a; }
+
+/* Fond qui dérive doucement (la grille de dessins fait 300 px : la boucle est invisible) */
+body.cartoon #bgdecor { top: -300px; left: -300px; right: 0; bottom: 0; animation: arDrift 90s linear infinite; opacity: .2; }
+@keyframes arDrift { to { transform: translate(300px, 300px); } }
+
+/* Bandeau de page illustré */
+body.cartoon .main { padding-top: 40px; }
+body.cartoon .topbar { position: relative; margin-bottom: 30px; padding: 24px 24px 22px 28px; border: 3px solid var(--ink); border-radius: 28px; box-shadow: 6px 6px 0 var(--ink);
+  background: radial-gradient(240px 130px at 100% 0, color-mix(in srgb, var(--page) 70%, #fff 6%), transparent 70%), linear-gradient(115deg, color-mix(in srgb, var(--page) 64%, #1b1432), color-mix(in srgb, var(--page) 26%, #0f1526) 72%); }
+body.cartoon .topbar > h1, body.cartoon .topbar > p, body.cartoon .topbar > .eyebrow, body.cartoon .topbar > div:not(.tb-props):not(#hero) { position: relative; z-index: 2; }
+body.cartoon .topbar h1 { color: #fff; text-shadow: 3px 3px 0 var(--ink), 0 0 18px color-mix(in srgb, var(--page) 60%, transparent); }
+body.cartoon .topbar p { color: rgba(255, 255, 255, .88); }
+body.cartoon .topbar .eyebrow { background: #fff; }
+body.cartoon .topbar > .tb-props { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 24px; pointer-events: none; }
+.tb-p { position: absolute; opacity: .34; filter: saturate(1.1); }
+.tb-p .art { width: 100%; height: 100%; }
+body.cartoon #hero { right: 22px; top: -30px; }
+body.cartoon #hero .art { filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, .35)); }
+body.cartoon .hero-bubble { margin-bottom: 50px; }
+
+/* Autocollants posés sur les cartes + scotch de couleur */
+body.cartoon .main .card { position: relative; }
+.stk { position: absolute; right: -10px; bottom: -16px; z-index: 3; pointer-events: none; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .55)); transition: transform .25s; }
+.stk .art { width: 100%; height: 100%; }
+body.cartoon .main .card:nth-child(4n+1)::before { content: ""; position: absolute; top: -11px; left: 30px; width: 74px; height: 20px; z-index: 3; pointer-events: none; transform: rotate(-3deg); opacity: .85;
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--page) 72%, #fff) 0 8px, color-mix(in srgb, var(--page) 48%, #fff) 8px 16px); border-left: 3px dotted rgba(0, 0, 0, .25); border-right: 3px dotted rgba(0, 0, 0, .25); }
+body.cartoon .main .card:nth-child(4n+3)::before { content: ""; position: absolute; top: -11px; right: 36px; width: 60px; height: 20px; z-index: 3; pointer-events: none; transform: rotate(4deg); opacity: .85;
+  background: repeating-linear-gradient(-45deg, #ffe27a 0 8px, #ffd24a 8px 16px); border-left: 3px dotted rgba(0, 0, 0, .25); border-right: 3px dotted rgba(0, 0, 0, .25); }
+body.cartoon .main .card:hover .stk { transform: rotate(0deg) scale(1.18) !important; }
+body.cartoon .card h2 { background: linear-gradient(transparent 70%, color-mix(in srgb, var(--page) 38%, transparent) 0) no-repeat; background-size: 0 100%; transition: background-size .35s; }
+body.cartoon .card:hover > h2:first-child, body.cartoon .card:hover > .row:first-child h2 { background-size: 100% 100%; }
+
+/* Curieux sur les bords de l'écran (derrière le contenu, jamais cliquables) */
+#peeker, #sidepal { display: none; }
+@media (min-width: 1320px) {
+  body.cartoon #peeker { display: block; position: fixed; right: -64px; bottom: 36vh; z-index: 0; pointer-events: none; transform: rotate(-9deg); opacity: .95; animation: arPeek 8s ease-in-out infinite; }
+  body.cartoon #peeker .art { width: 132px; height: 132px; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, .35)); }
+}
+@keyframes arPeek { 0%, 100% { transform: translateX(0) rotate(-9deg); } 50% { transform: translateX(-30px) rotate(-3deg); } }
+@media (min-width: 861px) and (min-height: 880px) {
+  body.cartoon #sidepal { display: block; position: fixed; left: 62px; bottom: 150px; z-index: 2; pointer-events: none; }
+  body.cartoon #sidepal .art { width: 124px; height: 124px; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, .4)); }
+}
+
+@media (max-width: 860px) {
+  body.cartoon .main { padding-top: 38px; }
+  body.cartoon .topbar { padding: 18px 16px 16px 18px; border-radius: 22px; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 24px; }
+  body.cartoon #hero { right: 8px; top: -26px; }
+  .tb-p:nth-child(n+5) { display: none; }
+  .stk { display: none; }
+  body.cartoon .main .card::before { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { #bgdecor, #peeker { animation: none !important; } }
+@media print { #peeker, #sidepal, .stk, .tb-props { display: none !important; } }
