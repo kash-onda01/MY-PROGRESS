@@ -1,0 +1,426 @@
+MY PROGRESS - version 1.9.0
+===========================
+
+Application personnelle : Agenda, Sport (programme de 100 jours), Etudes, Finance (FCFA),
+Hygiene, Taches, Statistiques et Historique global. Tout fonctionne hors ligne, sans compte,
+sans serveur : le code est entierement dans ce dossier.
+
+
+1. LANCER L'APPLICATION
+-----------------------
+- Decompresse le ZIP et place le dossier MY_PROGRESS a un endroit stable (par exemple Documents).
+- Double-clique sur index.html : l'application s'ouvre dans ton navigateur (Edge, Chrome, Firefox).
+- Garde toujours le meme navigateur ET le meme emplacement du dossier : tes donnees sont stockees
+  dans le navigateur, pour l'adresse d'ouverture utilisee. Si tu deplaces le dossier ou changes de
+  navigateur, l'application te semblera vide (tes donnees ne sont pas perdues mais restent
+  dans l'ancien navigateur / l'ancien emplacement).
+- Sur un petit ecran (telephone), la navigation passe automatiquement en barre du bas.
+
+
+2. TES DONNEES ET LES SAUVEGARDES (IMPORTANT)
+---------------------------------------------
+- Les donnees sont enregistrees uniquement dans ton navigateur (stockage local). Aucune donnee
+  n'est envoyee sur Internet.
+- Si tu vides les donnees de navigation ou reinstalles le navigateur, elles disparaissent.
+- Va dans Parametres > Exporter (JSON) regulierement. L'accueil te previent apres 7 jours
+  sans sauvegarde (desactivable dans Parametres > Preferences).
+- Pour restaurer ou transferer vers un autre appareil : Parametres > Importer.
+  Avant chaque importation ou reinitialisation, une copie de securite de tes donnees actuelles
+  est gardee dans le navigateur (Parametres > Restaurer cette copie).
+- Les donnees ont un numero de version (schema). Lors d'une mise a jour de l'application, tes
+  donnees sont migrees automatiquement et une copie de l'ancien format est conservee.
+- Pour mettre a jour : remplace les fichiers du dossier par la nouvelle version, au meme
+  emplacement, avec le meme navigateur. Tes donnees restent en place.
+
+
+3. INSTALLATION COMME APPLICATION (FACULTATIF)
+----------------------------------------------
+Si tu ouvres le dossier via un petit serveur local (par exemple "python -m http.server" dans le
+dossier, puis http://localhost:8000), le navigateur propose d'installer l'application et la met
+en cache pour un usage hors ligne complet (service worker). Attention : cette adresse est
+differente de l'ouverture directe du fichier, donc ses donnees sont separees (utilise
+Exporter / Importer pour les copier).
+
+
+4. MODULES
+----------
+- Accueil : programme du jour, a confirmer, alertes, total disponible, indicateurs.
+- Agenda : vues jour / semaine / mois, blocs hebdomadaires, evenements, conflits d'horaires,
+  statuts Terminee / Reportee / Ignoree.
+- Sport : programme de 100 jours en 4 phases, seances guidees (series reelles saisies par toi),
+  bibliotheque d'exercices et carte musculaire (face avant et arriere).
+- Etudes : matieres > cours > chapitres avec statut et progression (aucune note).
+- Finance : liquide, virtuel, epargne, total ; revenus, depenses, transferts, depots, retraits ;
+  objectifs d'epargne et projets d'achat.
+- Hygiene : habitudes (frequence, statut quotidien, serie).
+- Taches : priorites, categories, echeances, planification dans l'agenda.
+- Statistiques : tous les graphiques (sport, etudes, hygiene, finance).
+- Historique : tout ce qui a ete fait, filtrable ; calcule a partir des donnees sources.
+- Parametres : preferences, couleurs, export / import, version, reinitialisation.
+
+
+5. LIMITES CONNUES
+------------------
+- Les images d'exercices viennent d'une base libre (free-exercise-db) : ce sont des photos
+  de salle de sport, pas des illustrations creees pour cette application. Certaines montrent
+  du materiel que tu n'as pas ; les textes et les variantes sont adaptes a ta barre (supination
+  uniquement), ton sac de livres, tes bouteilles de 1,5 / 5 / 10 L, un tapis et le poids du corps
+  (ni chaise, ni banc, ni haltere, ni elastique, ni machine).
+- Les series, repetitions et temps de repos sont des reperes generaux, pas des prescriptions
+  medicales. En cas de douleur ou de doute, demande l'avis d'un professionnel de sante.
+- Il n'y a pas de synchronisation entre appareils : utilise l'export / l'import.
+- L'application a ete testee dans Chromium (Linux) avec des scripts automatiques ; elle n'a pas ete
+  testee sur Windows 10 ni dans Firefox, Safari ou Edge. Les animations n'ont pas ete vues sur ton
+  appareil : si elles ramment, desactive-les dans Parametres > Preferences.
+- Les saisons du theme automatique sont approximatives (fetes mi-decembre a debut janvier, saison
+  seche juin a aout, saison des pluies octobre-novembre et mars a mai) ; tu peux en choisir une.
+- Le resume « Wrapped » existe pour la semaine en cours et la semaine derniere (pas de version mensuelle).
+
+
+6. STYLE CARTOON (v1.1.0, enrichi en v1.2.0)
+-------------------------
+- Chaque module a son ambiance de couleur (celle choisie dans Parametres > Couleurs) et ses
+  personnages dessines pour l'application : un reveil pour l'agenda, un culturiste-haricot pour
+  le sport, un professeur pour les etudes, une piece avec lunettes pour la finance, un savon pour
+  l'hygiene, un bloc-notes pour les taches, etc. Clique sur le personnage en haut a droite : il
+  change de phrase.
+- Les decors sont purement decoratifs (derriere les cartes, en bas de page) : aucune fonction
+  n'est modifiee.
+- Pour revenir a un style sobre : Parametres > Preferences > Modifier > Style > « Sobre ».
+- Les titres utilisent une police manuscrite de Windows (Segoe Print / Comic Sans MS) quand elle
+  existe ; sinon une police simple est utilisee.
+
+
+7. NOUVEAUTES DE LA VERSION 1.2.0
+---------------------------------
+- Agenda : bouton « Ajouter vite » pour poser directement un bloc Sport, Etudes, Hygiene,
+  Finances ou Perso / autre, a l'heure voulue (ponctuel ou chaque semaine). Chaque bloc prend
+  la couleur de son module.
+- Sport sur l'emploi du temps : un creneau de sport place a une heure remplace l'horaire
+  automatique du programme ce jour-la (pas de doublon). « Demarrer » lance la seance du
+  programme du jour (ou une seance libre) et ferme le creneau a la fin. Tu peux aussi regler
+  une heure habituelle par jour de la semaine dans Parametres > Preferences.
+- Etudes : un creneau lie a un chapitre ajoute une session d'etude (duree du creneau) quand tu
+  le termines ; annuler le statut la retire. Hygiene : un creneau lie a une habitude la coche ;
+  annuler la decoche. Le statut d'un chapitre n'est jamais change automatiquement.
+- Historique : un creneau qui a produit une seance, une habitude ou une session d'etude
+  n'apparait qu'une fois.
+- Accueil, Statistiques, Historique et Parametres ont maintenant leurs propres couleurs
+  (Parametres > Couleurs, 10 modules) : changer la couleur de l'agenda ne change plus les autres.
+- Style cartoon enrichi : 12 nouveaux personnages plus detailles (relief, accessoires), une
+  vingtaine de nouveaux objets, bandeau de page illustre, autocollants et scotch sur les cartes,
+  personnages qui regardent depuis les bords (grands ecrans seulement), fond qui derive
+  lentement. Tout reste decoratif et se desactive dans Parametres > Preferences > Style.
+- Sur telephone, les autocollants et les personnages de bord sont masques pour garder l'ecran lisible.
+
+
+8. NOUVEAUTES DE LA VERSION 1.3.0
+---------------------------------
+Nouvelle page « Recompenses » (Reward Center) et plein de petites fonctions. Principe : tout est
+CALCULE a partir de ce que tu as deja enregistre (activites terminees, seances, taches, habitudes,
+chapitres, transactions...). Rien n'est compte deux fois et rien ne s'invente : si tu annules une
+activite, les points correspondants disparaissent.
+- Points d'experience (XP) et niveaux : activite terminee 5, seance de sport 40, tache 10, habitude 6,
+  chapitre etudie 12, transaction 2 (3 par jour maximum), bilan du soir 8, focus 0,4 par minute,
+  carte revisee 1 (15 par jour maximum), record battu +10, coffre +30.
+- Serie de jours actifs avec 1 « gel » par semaine : un jour manque est pardonne seulement s'il y a
+  de l'activite apres. 24 medailles, 24 autocollants, 3 quetes hebdomadaires avec coffre,
+  calendrier de chaleur (18 semaines), records de sport, comparaison jour 1 / jour 100.
+- 3 anneaux du jour (Sport, Etudes, Hygiene ; objectif d'etude reglable) et resume « Wrapped ».
+- Mipi, ta mascotte : elle evolue avec ton niveau, tu peux la caresser et la renommer.
+- Animations (confettis, niveau, medailles, pieces, coffre...) dessinees en CSS : aucune image, aucun
+  son, aucun reseau. Parametres > Preferences > « Animations de celebration » les coupe ; elles sont aussi
+  desactivees si Windows demande « moins d'animations ». Elles ne bloquent jamais les clics.
+- Sport : rappel d'hydratation toutes les 15 minutes avec bouton +250 ml (note dans la seance),
+  suggestion d'une variante plus difficile apres 3 seances au maximum (barre : supination seulement).
+- Etudes : mode focus avec plante qui pousse (fanee si tu abandonnes ; non comptee si tu oublies de
+  terminer), revision espacee (apres 3, 7, 21 puis 45 jours), cartes de revision par chapitre
+  (boites de Leitner), objectifs d'heures par matiere.
+- Finance : enveloppes de budget mensuelles, operations recurrentes (creees toutes seules au jour
+  prevu si le compte a assez d'argent), tirelires illustrees, defi « sans depense », depense la plus
+  frequente. Les soldes restent calcules a partir des transactions.
+- Journee (Accueil) : ajout rapide en langage naturel (« Reviser maths demain 18h » ; la ligne
+  « Compris : ... » te montre ce qui sera cree), humeur en un clic, ligne de gratitude, bilan du soir
+  (humeur, energie, sommeil, victoire, note), modeles de journee (2 fournis + les tiens), mode
+  « journee chargee » (3 essentiels), recherche globale (Ctrl + K), themes de saison.
+- Statistiques : graphique d'humeur sur 30 jours et comparaisons (jours avec sport, habitudes
+  completes, nuits de 7 h ou plus). Ce sont des comparaisons sur tes jours, pas des preuves.
+- Historique : bilans du soir et sessions de focus y apparaissent.
+- Corrections : la sauvegarde hebdomadaire est rappelee apres 7 jours ; un fichier importe avec des
+  champs abimes ne fait plus planter l'application.
+
+
+Version 1.3.1 : agenda, bloc hebdomadaire sur plusieurs jours. Dans « Ajouter » > Chaque semaine, coche
+les jours voulus (ou utilise « Tous les jours », « Du lundi au vendredi », « Samedi et dimanche »).
+Un bloc est cree par jour coche, chacun modifiable ou supprimable separement.
+
+
+Version 1.4.0 : nouveau style « Medieval » (Parametres > Preferences > Modifier > Style).
+Trois styles au choix : Cartoon (comme avant), Medieval, Sobre (sans decor). Rien n'est remplace :
+tu peux changer quand tu veux, tes donnees ne bougent pas.
+- Medieval : fond de bois sombre, cartes en parchemin avec clous, titres sur bandeaux, boutons de
+  cire rouge, medailles et niveau en hexagone, fenetres en pages de parchemin avec un bouton rond
+  pour fermer, personnage-guide (chevalier, dragon, chateau...) qui change selon la page, et un
+  oeuf de dragon qui grandit avec ton niveau (oeuf, oeuf fele, dragonneau, dragon guerrier, dragon royal).
+- La page Recompenses devient un livre a onglets (Aventure, Records, Medailles, Collection) avec
+  boutons « Page precedente / Page suivante ».
+- Accueil plus leger en Medieval : l'ajout rapide reste visible, le reste de « Ma journee »
+  (humeur, gratitude, bilan, modeles) se replie sous « Humeur, gratitude et plus... ».
+- Correction (tous les styles) : sur telephone, la barre d'XP de l'accueil etait invisible.
+Limites a connaitre :
+- Les dessins medievaux sont faits a la main en code (formes vectorielles plates). Ce n'est pas
+  de l'illustration peinte comme dans les images de reference : c'est une inspiration, pas une copie.
+- Les polices sont celles de ton systeme (Palatino, Book Antiqua ou Georgia sur Windows). Aucune
+  police n'est telechargee : l'application reste 100 % hors ligne. Le rendu n'a pas ete teste sur
+  ton PC (Windows 10, Edge, Firefox) : dis-moi ce qui te parait bizarre.
+- En Medieval, les couleurs des pages sont assombries sur parchemin pour rester lisibles.
+- Les animations sont desactivees si ton systeme demande moins de mouvement.
+
+
+Version 1.4.1 : en style Medieval, la page Statistiques devient aussi un livre a onglets (Sport, Etudes,
+Hygiene, Finance) avec « Page precedente / Page suivante ». Les graphiques et les chiffres sont les memes
+qu'avant ; seuls les onglets changent de place. Cartoon et Sobre ne changent pas.
+
+
+Version 1.9.0 : SYNCHRONISATION PC <-> TELEPHONE (facultative)
+Ton ordinateur et ton telephone peuvent maintenant se mettre a jour l'un l'autre, via un espace PRIVE
+de ton compte GitHub (gratuit). Rien n'est obligatoire : sans cette configuration, l'application
+fonctionne exactement comme avant (100 % local, hors ligne).
+ - Configuration (3 minutes, une seule fois par appareil) : Parametres > "Synchronisation PC <-> telephone"
+   > "Configurer la synchronisation". Les etapes sont expliquees a l'ecran (creer un compte GitHub,
+   creer un jeton avec le seul droit "gist", le coller dans l'application). Fais la meme chose sur
+   l'autre appareil avec LE MEME jeton. Detail pas a pas : GUIDE-SYNCHRONISATION.txt.
+ - Mot de passe de chiffrement (facultatif, recommande) : tes donnees sont chiffrees avant d'etre envoyees,
+   GitHub ne voit que du texte illisible. Il faut saisir le meme mot de passe sur chaque appareil.
+   Si tu l'oublies, les donnees du compte sont perdues (celles de tes appareils restent).
+ - Fusion intelligente : l'application compare ton appareil, le compte et le dernier etat synchronise.
+   Les ajouts faits sur les deux appareils sont gardes (taches, seances, depenses...), les suppressions
+   se propagent, et si la meme information est modifiee des deux cotes, la modification la plus
+   recente gagne. Aucun doublon.
+ - Automatique : a l'ouverture, apres tes modifications (environ 15 secondes), quand internet revient,
+   et bouton "Synchroniser maintenant". Rien n'est applique pendant une seance de sport guidee
+   (la reception attend la fin de la seance).
+ - Securites : copie de securite d'avant fusion (bouton Restaurer), demande de confirmation si une
+   synchronisation supprimerait beaucoup d'elements, choix explicite (fusionner / prendre le compte /
+   envoyer cet appareil) a la premiere synchronisation quand les deux cotes ont deja des donnees,
+   et apres une importation ou reinitialisation (pour ne jamais propager une "suppression" par erreur).
+ - Propre a chaque appareil, non synchronise : style (simple/cartoon/medieval), animations, theme,
+   menu du bas, seance de sport en cours. Le jeton et le mot de passe restent dans une cle locale a
+   part : ils ne sont jamais dans tes donnees, ni dans les sauvegardes JSON, ni dans le Gist.
+ - Operations recurrentes : leur identifiant est maintenant le meme sur les deux appareils (pas de doublon).
+ - Limites : sans chiffrement, un Gist "prive" de GitHub n'est pas liste mais reste lisible par quiconque
+   connait son adresse secrete : active le mot de passe. Si deux appareils synchronisent a la meme seconde,
+   la plus lente peut ecraser l'autre (la synchronisation suivante rattrape en general). Les profils du
+   coach de sport sont fusionnes en gardant le plus recent / le plus experimente par exercice.
+ - Mise a jour depuis la 1.8.0 : tes donnees sont gardees. Si l'ancienne version reste affichee :
+   mise-a-jour.html > "Reparer maintenant". En bas de page : "version 1.9.0".
+
+
+Version 1.8.0 : SPORT CENTER ADAPTATIF (coach)
+Le Sport Center connait maintenant TON niveau, exercice par exercice, et adapte ta prochaine seance.
+Tout reste local (rien n'est envoye nulle part), hors ligne, et tes anciennes seances sont conservees.
+ - Calibration individuelle : un exercice jamais fait est « a calibrer » : pendant la seance, la 1re serie
+   est une serie de calibration (demonstration, points techniques, materiel, difficulte de depart, version
+   plus facile possible). Ce n'est PAS un test maximal : repetitions propres seulement, on s'arrete des que
+   la technique se degrade. Un exercice deja connu et recent n'est jamais recalibre ; apres 8 semaines sans
+   le faire, une serie de controle verifie ton niveau. Une nouvelle variante (ex. pompes -> pompes en
+   archer assistees) demarre prudemment a partir de ton niveau sur la variante plus facile, jamais comme
+   equivalente. Chaque exercice a son propre profil (jamais de melange entre deux mouvements).
+ - Apres chaque serie tu notes : repetitions (ou secondes), charge, difficulte en 5 niveaux (Tres facile,
+   Facile, Adaptee, Difficile, Trop dur), qualite d'execution (Propre, Correcte, Degradee), « serie
+   interrompue » ou « douleur / gene ». Exercices a un cote (gainage lateral, archer...) : Gauche et Droite
+   separes, le cote le plus faible pilote la progression.
+ - Progression : objectif de repetitions (ou duree) recalcule apres chaque seance selon les repetitions en
+   reserve de la phase (Fondations ~3-4, Hypertrophie ~2-3, Intensification ~1-2, Definition ~1-3).
+   Seance facile : objectif +1 a +3 dans la fourchette. Difficile / trop difficile : objectif reduit, puis
+   charge reduite ou variante plus facile proposee. Technique degradee : aucune progression, et une charge
+   plus lourde n'est jamais un progres si l'execution se degrade. En haut de la fourchette plusieurs
+   seances de suite : UN seul levier a la fois (tempo plus lent, puis pause, puis duree / charge, puis
+   variante plus difficile, puis une serie en plus) ; variante et serie en plus ne sont JAMAIS imposees
+   (bouton a accepter). Semaines allegees, evaluations et seances tres fatigantes : pas de progression.
+ - Douleur ou gene : on te propose d'arreter l'exercice, il est note et allege ensuite. Jamais d'echec
+   force. Repos le jeudi et le dimanche inchanges ; une seance manquee n'est jamais deplacee toute seule
+   sur un jour de repos (si tu la rattrapes un jour de repos, l'application te previent).
+ - Fiche d'exercice : tempo, charge recommandee, niveau, variantes plus faciles / plus difficiles (adoptables
+   dans ton programme, reversible), ton profil, dernieres series, historique de calibration.
+ - Fin de seance : « Bilan » (series, comparaison avec la derniere fois, exercices qui deviennent plus
+   faciles ou plus difficiles, changements prevus). Statistiques : progression des 100 jours, records,
+   volume (repetitions, series, charge x repetitions, groupes), gainage et tenues (gauche / droite),
+   phases, calibrations, ajustements du coach, evaluation jour 1 / jour 100 (planche laterale gauche et droite).
+ - Programme : 3 variantes intermediaires ajoutees (pompes archer assistees, pompes pseudo-planche legeres,
+   inclinaison pseudo-planche). Le vendredi ne comporte plus de curls / triceps facultatifs (les bras sont
+   travailles le samedi) et moins d'elevations laterales : meilleure recuperation vendredi -> samedi.
+   Les consignes ne prescrivent plus de charge ni de tempo fixes : ils viennent de ta calibration.
+ - Mise a jour depuis la 1.7.0 : tes donnees sont gardees ; les profils sont reconstruits automatiquement a
+   partir de ton historique la premiere fois. Si l'ancienne version reste affichee : mise-a-jour.html >
+   « Reparer maintenant ». En bas de page : « version 1.9.0 ».
+
+
+Version 1.7.0 : CONFORT TELEPHONE (version Android / petit ecran)
+Rien ne change sur grand ecran (PC). Sur telephone, j'ai repris des habitudes d'applications connues
+(Monefy / Wallet pour l'argent, Google Agenda / TickTick pour le planning et les taches, Hevy / Strong
+pour le sport) :
+ - Accueil : le programme du jour est tout en haut ; « Informations importantes » est replie (touche pour
+   deplier). L'en-tete est plus petit. Les flocons / etoiles de saison passent derriere le texte.
+ - Agenda : barre du haut plus courte, la journee apparait des le premier ecran (le bouton « + » du
+   milieu sert a ajouter un evenement ou un bloc). Finances : les soldes tiennent sur moins de place.
+ - Taches : les 6 petites icones sans texte sont remplacees par un bouton « ... » qui ouvre une liste
+   d'actions AVEC des mots (En cours, Planifier, Reporter, Ignorer, Modifier, Supprimer).
+ - Boutons et cases a cocher plus faciles a toucher (zone de 44 px), police minimale 12 px, boutons de
+   fenetres en bas, plus larges.
+ - Formulaires : les categories (depenses, revenus...) sont proposees en PUCES a toucher, les plus
+   utilisees en premier ; tu peux toujours taper une autre categorie.
+ - Bouton « + » : nouveau raccourci « Seance libre ».
+ - Seance guidee : les champs a remplir viennent juste apres l'exercice (photos et explications plus bas),
+   les boutons Precedent / Suivant restent visibles en bas, une ligne « Derniere fois : 14 - 13 rep. »
+   et les repetitions de la derniere fois en gris dans les cases (indication seulement, jamais
+   pre-remplies). L'ecran essaie de rester allume pendant la seance.
+ - Petite vibration au toucher (desactivable : Parametres > Preferences).
+ - Texte corrige dans le programme (« consulte si la douleur dure »).
+ - Limites : teste seulement dans Chromium simule (taille de telephone), PAS sur un vrai Android. La
+   vibration et le maintien de l'ecran allume dependent du telephone et du navigateur (ils ne marchent
+   pas toujours quand le fichier est ouvert depuis le stockage ; ils sont plus fiables via l'hebergement
+   https). Si ce n'est pas agreable chez toi, dis-moi quoi changer, ecran par ecran.
+ - Tes donnees : rien n'est supprime ni modifie.
+
+Version 1.6.0 : NOUVEAU PROGRAMME DU SPORT CENTER (haut du corps esthetique) + 51 NOUVEAUX EXERCICES
+Repartition de la semaine (remplace l'ancienne) : LUNDI PUSH, MARDI PULL, MERCREDI LEGS & ABS,
+JEUDI REPOS, VENDREDI UPPER BODY (dos, epaules, pectoraux, un peu de bras si tu es recupere),
+SAMEDI SHOULDERS & ARMS (dosee pour ne pas surcharger epaules et triceps apres le vendredi : triceps
+limites a 2 series, aucune poussee lourde), DIMANCHE REPOS COMPLET. Priorite : deltoides lateraux, largeur du dos, pectoraux, biceps, triceps ; jambes et abdominaux gardent leur seance.
+ - Materiel UNIQUEMENT : barre murale (tractions en supination seulement), sac charge de livres,
+   bouteilles 1,5 / 5 / 10 L, tapis, poids du corps. Aucun exercice avec elastique, haltere, machine,
+   banc, ni traction en pronation / prise neutre / prise large. Les anciens exercices qui demandaient
+   une chaise ou un banc sont retires des seances (ils restent visibles dans la bibliotheque,
+   marques « non realisable avec ton materiel »).
+ - Toujours 100 jours et 4 phases (1-25 Fondations, 26-50 Hypertrophie, 51-75 Intensification,
+   76-100 Definition), une semaine allegee a la fin de chaque phase (1 serie de moins). La progression
+   ne se fait pas qu'en repetitions : variantes plus dures, tempo lent, pauses, charge (sac, bouteilles),
+   series en plus. Chaque seance : echauffement, muscles travailles, consignes de technique, series,
+   repetitions et temps de repos. L'ecran Sport montre la semaine Lun-Dim (repos bien identifies).
+ - 51 nouveaux exercices (bibliotheque : 42 -> 93). Chaque fiche peut indiquer « Pourquoi cet exercice »,
+   un niveau de preuve et des liens vers les sources que j'ai reellement consultees (etudes EMG /
+   hypertrophie : Coratella 2020, Kikuchi 2017, Maeo 2022, Schoenfeld 2013, etc.). Trois niveaux :
+   etude directe, etude sur un mouvement proche, ou « usage courant » quand je n'ai pas trouve d'etude.
+ - HONNETETE sur les sources : je n'ai pas pu lire les forums Reddit (acces bloque depuis mon
+   environnement). J'ai seulement lu une copie du wiki de r/bodyweightfitness (Recommended Routine)
+   et des sites de coaching ; ne considere pas la liste comme « validee par les forums ». Certaines etudes
+   sont faites sur des halteres ou des poulies : je l'indique, l'exercice avec bouteille est alors une
+   adaptation. Le dosage exact du samedi et des semaines allegees est un choix de conception, pas un resultat d'etude.
+ - Photos : 13 nouveaux exercices ont une photo (base free-exercise-db) ; les autres affichent une
+   icone et le texte seul. Certaines photos montrent un halter ou un banc : suis la description ecrite.
+ - Tes donnees : rien n'est supprime. Si ton programme etait deja en cours, les jours DEJA PASSES gardent
+   l'ancienne repartition (calendrier, agenda, historique inchanges) ; la nouvelle s'applique a partir de
+   la date de la mise a jour. Un plan personnalise de l'ancienne version n'est plus applique aux jours
+   futurs (refais « Organiser mes jours » si tu veux). Une seance commencee avant la mise a jour reste reprenable.
+ - Mise a jour : remplace le dossier (ou redeploie), ouvre l'application deux fois ; si l'ancienne version
+   reste affichee : mise-a-jour.html > « Reparer maintenant ». En bas de page : « version 1.9.0 ».
+ - Limites : teste seulement dans Chromium simule (PC et telephone), pas sur un vrai Windows 10 / Edge /
+   Firefox / Android. Les series et repetitions sont des reperes ; arrete en cas de douleur.
+
+Version 1.5.1 : VRAIE APPLICATION (installable sur Android, sans barre du navigateur)
+MY PROGRESS est une « application web installable ». Mise en ligne UNE fois sur un hebergement gratuit,
+Chrome te propose de l'installer : icone sur l'ecran d'accueil, plein ecran sans barre d'adresse,
+fonctionne hors ligne, et des raccourcis par appui long sur l'icone (Agenda, Sport, Finances, Taches).
+Ce n'est pas un fichier .apk du Play Store (je ne peux pas en fabriquer ici), mais a l'usage c'est une
+application a part entiere.
+
+1) Mettre l'application en ligne (une seule fois), option la plus simple : Netlify Drop
+ - Sur le PC, dezippe le ZIP : tu obtiens le dossier MY_PROGRESS (celui qui contient index.html).
+ - Ouvre https://app.netlify.com/drop dans Chrome ou Edge et glisse le DOSSIER MY_PROGRESS sur la page.
+ - Tu obtiens une adresse qui finit par .netlify.app. D'apres la documentation de Netlify, sans compte
+   l'adresse est protegee par un mot de passe temporaire tant que tu n'as pas « recupere » (claim) le
+   site : connecte-toi ou cree un compte gratuit comme Netlify te le propose, sinon l'application ne
+   s'ouvrira pas normalement sur le telephone.
+ - Le code de l'application est alors visible par qui connait l'adresse. Tes DONNEES, elles, restent
+   uniquement sur ton telephone ; elles ne sont jamais envoyees sur l'hebergement.
+ Autres hebergements gratuits possibles : GitHub Pages, Cloudflare Pages.
+2) Installer sur le telephone
+ - Ouvre l'adresse .netlify.app dans Chrome. Sur l'accueil (ou dans Parametres > Application), touche
+   « Installer l'application ». Sinon : menu de Chrome (les 3 points) > « Installer l'application ».
+ - Ouvre ensuite MY PROGRESS par son icone, comme n'importe quelle application.
+3) Tes donnees sont liees a l'adresse d'ouverture
+ L'application installee demarre vide. Exporte tes donnees depuis l'ancienne version (PC ou fichier
+ unique : Parametres > Exporter), envoie le fichier .json au telephone, puis Parametres > Importer.
+4) Mises a jour
+ Remplace les fichiers sur l'hebergement (Netlify : redepose le dossier sur la page de ton site).
+ Ouvre l'application deux fois ; un message indique « Nouvelle version installee : recharge la page ».
+ Si l'ancienne version reste affichee : ouvre ton-adresse/mise-a-jour.html et touche « Reparer maintenant ».
+Limites : je n'ai pas pu essayer sur un vrai Android ni sur un vrai hebergement ; j'ai verifie que Chrome
+juge l'application installable (manifeste, icones, mode hors ligne) et que le bouton d'installation
+fonctionne en simulation. Les regles de Netlify (compte, mot de passe temporaire) peuvent changer : en
+cas de doute, regarde les instructions affichees par Netlify.
+Option avancee : si tu veux absolument un fichier .apk, un service en ligne comme PWABuilder peut en
+generer un a partir de l'adresse https:// de l'application ; je ne l'ai pas essaye.
+
+Version 1.5.0 : VERSION TELEPHONE (Android)
+Fichier fourni : MY_PROGRESS_telephone.html = toute l'application dans UN seul fichier (pas de dossier,
+pas d'internet). C'est la meme application que sur PC : memes donnees, memes styles.
+
+A) Mettre l'application sur ton telephone Android (sans heberger quoi que ce soit)
+ 1. Envoie MY_PROGRESS_telephone.html sur le telephone : cable USB (dossier « Download »), Google Drive,
+    WhatsApp (envoie-le a toi-meme comme document), e-mail ou Bluetooth.
+ 2. Ouvre Chrome et tape dans la barre d'adresse (si le fichier est dans « Download ») :
+        file:///storage/emulated/0/Download/MY_PROGRESS_telephone.html
+    Si Chrome demande l'acces aux fichiers, autorise-le.
+ 3. Menu de Chrome (les 3 points) > « Ajouter a l'ecran d'accueil » : tu auras une icone pour la rouvrir.
+ 4. Si rien ne s'affiche, essaie avec Firefox pour Android (meme adresse file:///...).
+ IMPORTANT : ouvre toujours le fichier par la MEME adresse. Un autre dossier ou un autre nom de fichier
+ = un autre espace de stockage (donc des donnees vides).
+ Si, en haut de l'ecran, un bandeau dit que le stockage est indisponible, c'est que ta facon d'ouvrir
+ le fichier (par exemple depuis l'application « Fichiers » ou une pre-visualisation) ne permet pas de
+ garder les donnees : utilise l'adresse file:///... ci-dessus, ou le dossier complet heberge (voir C).
+
+B) Recuperer tes donnees du PC sur le telephone
+ Sur le PC : Parametres > Exporter une sauvegarde (fichier .json). Envoie-le sur le telephone.
+ Sur le telephone : Parametres > Importer > choisis le fichier .json.
+ Pense a exporter regulierement une sauvegarde depuis le telephone aussi : si tu vides les donnees du
+ navigateur ou desinstalles Chrome, les donnees de l'application disparaissent avec.
+
+C) Option « vraie application » (installable, fonctionne hors ligne)
+ Le dossier complet (le ZIP) peut etre mis sur un hebergement gratuit (par exemple Netlify Drop ou
+ GitHub Pages). Ouvert depuis son adresse https://..., Chrome propose « Installer l'application ».
+ Je peux te guider pas a pas si tu veux.
+
+Ce qui change sur telephone (ecran de moins de 860 pixels de large)
+- Nouveau menu du bas : 3 raccourcis (Accueil, Agenda, Sport par defaut), un gros bouton « + » (ajout
+  rapide : depense, revenu, tache, evenement, bloc d'agenda, habitude, recherche) et « Plus » (toutes
+  les pages). Tu choisis tes 3 raccourcis dans Parametres > Preferences > Modifier.
+- Le bouton Retour d'Android ferme la fenetre ouverte au lieu de quitter la page.
+- Les fenetres montent du bas de l'ecran, les boutons et champs sont plus grands, et tirer l'ecran vers
+  le bas ne recharge plus la page par accident.
+- Les boutons d'action des taches passent sous le titre.
+Limites : je n'ai teste qu'avec une simulation de telephone dans un navigateur (ecrans 360 a 412 px),
+pas sur un vrai Android. La facon d'ouvrir un fichier local varie selon la marque et la version
+d'Android : dis-moi ce qui se passe sur ton telephone et j'ajusterai.
+
+Version 1.4.3 : page « Reparer la mise a jour » (fichier mise-a-jour.html, dans le meme dossier que index.html).
+A utiliser si, apres avoir remplace les fichiers, tu vois encore l'ancienne version (en bas de page, le
+numero n'est pas 1.4.3) alors que tu ouvres l'application depuis une adresse http://... :
+1) ouvre mise-a-jour.html dans le navigateur (meme adresse que l'application, en remplacant index.html) ;
+2) clique sur « Reparer maintenant » ; la page se recharge et affiche « Termine » ;
+3) clique sur « Ouvrir l'application ».
+Cette page retire seulement la copie hors ligne (le cache) et recharge les fichiers neufs. Elle ne lit, ne
+modifie et ne supprime AUCUNE de tes donnees. Si tu ouvres l'application en double-cliquant sur index.html,
+elle n'est pas utile : remplace simplement le dossier.
+
+Version 1.4.2 : correctifs et mise a jour.
+- Correction importante du mode hors ligne : quand l'application est ouverte depuis un serveur (adresse
+  http://...) et non en double-cliquant sur index.html, la mise a jour pouvait recopier les ANCIENS
+  fichiers et te laisser sur l'ancienne version. Elle charge maintenant les nouveaux fichiers. Apres avoir
+  remplace les fichiers, recharge la page une ou deux fois (F5) ; un message t'indique quand la nouvelle
+  version est prete. Tes donnees ne sont pas touchees.
+- Pour savoir quelle version tu vois : en bas de chaque page (« MY PROGRESS · version ... ») et dans
+  Parametres > Informations de version.
+- Un encart « Nouveau : Style Medieval » apparait sur l'Accueil avec « Essayer » et « Non merci ».
+  Le style n'est jamais active tout seul : il faut le choisir (encart ou Parametres > Preferences > Modifier > Style).
+- Si tu ouvres l'application en double-cliquant sur index.html, le mode hors ligne n'est pas utilise : il
+  n'y a donc aucun cache a vider, il suffit de remplacer le dossier par le nouveau.
+
+
+9. LICENCES
+-----------
+Voir le dossier licenses/ :
+- Carte musculaire : @emmorts/body-muscles, d'apres Body Muscles d'Ivan Vulovic (Apache 2.0).
+- Images d'exercices : free-exercise-db (Unlicense, domaine public).
+Les textes de la bibliotheque, le programme, les personnages (dessins SVG) et le code de l'application sont ecrits pour ce projet.

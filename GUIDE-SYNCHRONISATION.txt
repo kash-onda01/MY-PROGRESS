@@ -1,0 +1,59 @@
+GUIDE - SYNCHRONISER MON PC ET MON TELEPHONE (MY PROGRESS 1.9.0)
+=================================================================
+
+A quoi ca sert : avoir les memes donnees sur l'ordinateur et le telephone.
+C'est facultatif. Tu n'as pas besoin de savoir utiliser GitHub : il sert seulement de "boite
+privee" pour stocker un fichier. Compte aussi 3 a 5 minutes.
+
+Important : je n'ai pas pu tester avec le vrai GitHub (uniquement avec un faux serveur qui imite ses
+reponses). Les ecrans de GitHub peuvent avoir change : les mots exacts peuvent differer un peu.
+
+ETAPE 1 - Creer un compte GitHub (si tu n'en as pas)
+  - Va sur https://github.com/signup et cree un compte gratuit (email, mot de passe, nom d'utilisateur).
+  - Confirme ton adresse email si GitHub te le demande.
+
+ETAPE 2 - Creer ton "jeton" (c'est un mot de passe special pour l'application)
+  - Ouvre : https://github.com/settings/tokens/new?scopes=gist&description=MY%20PROGRESS
+    (connecte-toi si besoin ; si GitHub demande de confirmer ton acces, fais-le)
+  - "Expiration" : choisis "No expiration" (jamais). Sinon la synchronisation s'arretera un jour.
+  - Verifie que SEULE la case "gist" est cochee.
+  - En bas de page, clique "Generate token".
+  - Le jeton s'affiche UNE SEULE FOIS (il commence par ghp_). Copie-le tout de suite.
+    Si tu le perds, recree-en un (meme page).
+
+ETAPE 3 - Brancher le premier appareil (par exemple le PC)
+  - Dans MY PROGRESS : Parametres > "Synchronisation PC <-> telephone" > "Configurer la synchronisation".
+  - Colle le jeton. Mot de passe de chiffrement : choisis-en un (recommande) et NOTE-LE.
+  - "Tester et activer". Un espace de synchronisation est cree automatiquement dans ton compte.
+
+ETAPE 4 - Brancher le deuxieme appareil (par exemple le telephone)
+  - Meme chose : colle LE MEME jeton et LE MEME mot de passe de chiffrement.
+  - Si cet appareil est vide, il recupere tout seul les donnees. S'il contient deja des donnees,
+    l'application te demande : "Fusionner les deux" (recommande), "Prendre les donnees du compte"
+    ou "Envoyer les donnees de cet appareil".
+  - Astuce : pour passer le jeton d'un appareil a l'autre, envoie-le-toi par message prive,
+    puis supprime le message.
+
+AU QUOTIDIEN
+  - Rien a faire : la synchronisation se fait a l'ouverture, ~15 secondes apres une modification,
+    et quand internet revient. Bouton "Synchroniser maintenant" dans Parametres si tu veux forcer.
+  - Hors ligne : tout marche, la synchronisation reprend ensuite.
+  - Chaque appareil garde son propre style, ses animations, son menu du bas et sa seance en cours.
+
+SI CA NE MARCHE PAS
+  - "GitHub refuse ce jeton" : jeton mal copie, supprime ou expire. Recree-en un (etape 2) et
+    "Modifier la connexion".
+  - "Mot de passe de chiffrement incorrect" : il doit etre identique partout. Si tu l'as perdu :
+    sur l'appareil qui a les bonnes donnees, mets un nouveau mot de passe puis "Remplacer le compte
+    par cet appareil (nouveau mot de passe)", et refais la meme chose avec ce mot de passe ailleurs.
+  - "Hors ligne" : verifie internet.
+  - Une fusion t'a surpris ? Parametres > "Restaurer" (copie d'avant la derniere fusion).
+  - Pour tout arreter : "Deconnecter cet appareil" (efface le jeton de l'appareil). Pour supprimer les
+    donnees du compte : https://gist.github.com, ouvre le Gist "MY PROGRESS - synchronisation", Delete.
+
+SECURITE
+  - Le jeton donne acces a tes Gists : garde-le secret, ne le partage pas.
+  - Le mot de passe de chiffrement est stocke sur chaque appareil, dans une cle locale a part
+    (jamais dans tes donnees ni dans les sauvegardes JSON).
+  - Sans mot de passe de chiffrement, ton Gist est "secret" (non liste) mais lisible par quiconque
+    connait son adresse. Avec des finances dedans : mets un mot de passe.

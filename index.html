@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f18">
+<meta name="color-scheme" content="dark">
+<title>MY PROGRESS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modules.css">
+<link rel="stylesheet" href="css/cartoon.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/medieval.css">
+<link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div class="brand"><div class="logo">MP</div><div><b>MY PROGRESS</b><small>Ton espace personnel</small></div></div>
+    <div class="navlabel">Espace principal</div>
+    <nav id="nav"></nav>
+    <nav id="navBottom"></nav>
+    <div class="side-foot">Enregistrement local activé</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div id="dateLabel" class="eyebrow"></div>
+      <h1 id="pageTitle"></h1>
+      <p id="pageSubtitle"></p>
+    </header>
+    <div id="persistWarn" class="banner" hidden>Ton navigateur ne garde pas tes données avec cette façon d'ouvrir l'application (stockage bloqué ou navigation privée). Rien ne sera conservé en quittant la page : ouvre l'application autrement (voir LISEZ-MOI.txt, partie téléphone) ou exporte une sauvegarde depuis Paramètres.</div>
+    <section id="content" aria-live="polite"></section>
+    <footer>MY PROGRESS · version <span id="ver"></span> · données stockées uniquement sur cet appareil</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/anatomy.js"></script>
+<script src="data/exercises.js"></script>
+<script src="data/exercises2.js"></script>
+<script src="data/program.js"></script>
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/hygiene.js"></script>
+<script src="js/study.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/anatomy.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/sport.js"></script>
+<script src="js/history.js"></script>
+<script src="js/coachstats.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/game.js"></script>
+<script src="js/study2.js"></script>
+<script src="js/finance2.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/home.js"></script>
+<script src="js/day.js"></script>
+<script src="js/mascots.js"></script>
+<script src="js/mascots2.js"></script>
+<script src="js/medieval.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/install.js"></script>
+<script>document.getElementById("ver").textContent = MP.VERSION; MP.start();</script>
+</body>
+</html>

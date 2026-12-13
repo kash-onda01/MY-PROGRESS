@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY PROGRESS · Réparer la mise à jour</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,sans-serif;background:#14101f;color:#f0eaff;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}
+main{max-width:560px;width:100%;background:#1f1830;border:1px solid #4a3d6b;border-radius:16px;padding:22px}
+h1{margin:0 0 8px;font-size:22px} p{margin:8px 0} .ok{color:#7be0a8} .warn{color:#ffd24a}
+button,a.btn{display:inline-block;margin:10px 8px 0 0;padding:12px 18px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+button{background:#ff9a5c;color:#1a1030} a.btn{background:#3a2f58;color:#f0eaff}
+pre{background:#120d1d;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:13px;min-height:2.4em}
+</style></head><body><main>
+<h1>Réparer la mise à jour</h1>
+<p>Cette page efface seulement la copie hors ligne de l'application (le « cache ») et recharge les fichiers neufs. <b>Tes données ne sont pas touchées</b> : elles ne sont ni lues, ni modifiées, ni supprimées.</p>
+<p>Version des fichiers de ce dossier : <b>1.9.0</b></p>
+<button id="go" type="button">Réparer maintenant</button><a class="btn" href="index.html">Ouvrir l'application</a>
+<pre id="log" aria-live="polite">En attente.</pre>
+<p style="font-size:13px;color:#b9aedc">Ensuite, ferme les autres onglets de MY PROGRESS et ouvre l'application. En bas de page, tu dois lire « version 1.9.0 ».</p>
+</main>
+<script>
+(function () {
+  var FILES = ["./", "css/cartoon.css", "css/game.css", "css/medieval.css", "css/modules.css", "css/phone.css", "css/style.css", "data/anatomy.js", "data/exercises.js", "data/exercises2.js", "data/program.js", "index.html", "js/agenda.js", "js/anatomy.js", "js/charts.js", "js/coach.js", "js/coachstats.js", "js/core.js", "js/day.js", "js/finance.js", "js/finance2.js", "js/fx.js", "js/game.js", "js/history.js", "js/home.js", "js/hygiene.js", "js/install.js", "js/mascots.js", "js/mascots2.js", "js/medieval.js", "js/phone.js", "js/settings.js", "js/sport.js", "js/stats.js", "js/study.js", "js/study2.js", "js/sync.js", "js/tasks.js", "manifest.webmanifest", "sw.js"];
+  var KEY = "mp-repair-step", log = document.getElementById("log"), btn = document.getElementById("go");
+  var http = /^https?:$/.test(location.protocol);
+  function say(t, c) { log.textContent += "\n" + t; if (c) log.className = c; }
+  function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function save(v) { try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) { /* sans effet */ } }
+
+  /* Étape 2 : page rechargée, sans l'ancien mode hors ligne : on force le rechargement des fichiers neufs. */
+  function step2(prev) {
+    btn.disabled = true; log.className = ""; log.textContent = "Rechargement des fichiers neufs…";
+    var n = { files: 0, ko: 0 };
+    Promise.all(FILES.map(function (f) { return fetch(f, { cache: "reload" }).then(function (r) { if (r.ok) n.files++; else n.ko++; }).catch(function () { n.ko++; }); })).then(function () {
+      var still = http && navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (!http) say("Ouverte depuis un fichier : il n'y a pas de mode hors ligne à réparer ici. Ouvre simplement index.html du dossier le plus récent.", "warn");
+      say("Services hors ligne retirés : " + (prev ? prev.sw : 0) + " · copies effacées : " + (prev ? prev.cache : 0) + " · fichiers rechargés : " + n.files + (n.ko ? " · échecs : " + n.ko : "") + ".");
+      if (still) say("L'ancien mode hors ligne est encore actif dans cet onglet. Ferme TOUS les onglets de MY PROGRESS, rouvre cette page et recommence.", "warn");
+      else say(n.ko ? "Certains fichiers n'ont pas pu être rechargés. Vérifie ta connexion au serveur et recommence." : "Terminé. Clique sur « Ouvrir l'application ».", n.ko ? "warn" : "ok");
+      btn.disabled = false;
+    });
+  }
+
+  /* Étape 1 : retirer le mode hors ligne et vider ses copies, puis recharger cette page. */
+  btn.addEventListener("click", function () {
+    btn.disabled = true; log.className = ""; log.textContent = "Réparation en cours…";
+    var n = { sw: 0, cache: 0 }, p = Promise.resolve();
+    if (http && navigator.serviceWorker) p = p.then(function () { return navigator.serviceWorker.getRegistrations(); }).then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister().then(function (ok) { if (ok) n.sw++; }); })); });
+    if (http && window.caches) p = p.then(function () { return caches.keys(); }).then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("my-progress-") === 0; }).map(function (k) { return caches["delete"](k).then(function () { n.cache++; }); })); });
+    p.then(function () { save(n); if (http) location.reload(); else step2(n); }).catch(function (e) { say("Erreur : " + (e && e.message ? e.message : e), "warn"); btn.disabled = false; });
+  });
+
+  var prev = load();
+  if (prev) { save(null); step2(prev); }
+})();
+</script></body></html>
